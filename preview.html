@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de IMC Gratis | Rápido y Preciso</title>
+
+<meta name="description" content="Calcula tu IMC fácilmente con nuestra calculadora gratuita. Rápido, preciso y optimizado para salud.">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    color: #333;
+    max-width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #0072ff;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #0072ff;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #005edb;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Calculadora de IMC</h1>
+    <p>Introduce tu peso y altura</p>
+
+    <input type="number" id="peso" placeholder="Peso (kg)">
+    <input type="number" id="altura" placeholder="Altura (cm)">
+
+    <button onclick="calcularIMC()">Calcular</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+<script>
+function calcularIMC() {
+    let peso = document.getElementById("peso").value;
+    let altura = document.getElementById("altura").value / 100;
+
+    if(peso && altura) {
+        let imc = peso / (altura * altura);
+        let mensaje = "";
+
+        if(imc < 18.5) mensaje = "Bajo peso";
+        else if(imc < 25) mensaje = "Peso normal";
+        else if(imc < 30) mensaje = "Sobrepeso";
+        else mensaje = "Obesidad";
+
+        document.getElementById("resultado").innerHTML =
+        "Tu IMC es: " + imc.toFixed(2) + " (" + mensaje + ")";
+    } else {
+        document.getElementById("resultado").innerHTML = "Por favor completa todos los campos";
+    }
+}
+</script>
+
+</body>
+</html>
